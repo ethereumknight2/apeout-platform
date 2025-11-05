@@ -5,10 +5,10 @@ import type { NetworkConfig, StakingInfo } from '@/types';
 // ===== ENVIRONMENT CONSTANTS =====
 
 export const ENV = {
-  NETWORK: (import.meta.env.VITE_NETWORK as WalletAdapterNetwork) || WalletAdapterNetwork.Devnet,
-  RPC_ENDPOINT: import.meta.env.VITE_RPC_ENDPOINT || 'https://api.devnet.solana.com',
-  WS_ENDPOINT: import.meta.env.VITE_WEBSOCKET_URL,
-  API_BASE_URL: import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080',
+  NETWORK: (import.meta.env.VITE_NETWORK as WalletAdapterNetwork) || WalletAdapterNetwork.Mainnet,
+  RPC_ENDPOINT: import.meta.env.VITE_RPC_ENDPOINT || 'https://api.mainnet-beta.solana.com',
+  WS_ENDPOINT: import.meta.env.VITE_WEBSOCKET_URL || 'wss://api.mainnet-beta.solana.com',
+  API_BASE_URL: import.meta.env.VITE_API_BASE_URL || 'https://api.apeout.io',
   DEBUG_MODE: import.meta.env.VITE_DEBUG_MODE === 'true',
 } as const;
 
@@ -16,20 +16,20 @@ export const ENV = {
 
 export const PROGRAM_IDS = {
   FEE_REWARDS: new PublicKey(
-    import.meta.env.VITE_FEE_REWARDS_PROGRAM_ID || 
-    'FeeReward111111111111111111111111111111111111'
+    import.meta.env.VITE_FEE_REWARDS_PROGRAM_ID ||
+    '5jeZr9rczv1NrQdsrNrHAnZAzZht6KRDTCvEWoWhuLna'
   ),
   HOLDER_DISTRIBUTION: new PublicKey(
-    import.meta.env.VITE_HOLDER_DISTRIBUTION_PROGRAM_ID || 
-    'HolderDist1111111111111111111111111111111111111'
+    import.meta.env.VITE_HOLDER_DISTRIBUTION_PROGRAM_ID ||
+    '3GuaNdYEfhBBd69ejiow6Xo6HeBoFXtzD4txED5bMTxX'
   ),
   LP_CUSTODY: new PublicKey(
-    import.meta.env.VITE_LP_CUSTODY_PROGRAM_ID || 
-    'LPCustody1111111111111111111111111111111111111'
+    import.meta.env.VITE_LP_CUSTODY_PROGRAM_ID ||
+    '423GhdzXo7gogEHQz5Np2FfmF28P3B3acHufnU8WcHey'
   ),
   STATUS_TRACKER: new PublicKey(
-    import.meta.env.VITE_STATUS_TRACKER_PROGRAM_ID || 
-    'StatusTrack1111111111111111111111111111111111111'
+    import.meta.env.VITE_STATUS_TRACKER_PROGRAM_ID ||
+    'AKmu1fAHBfL25EdruRLrNxRARwk66ixzHXyfEQAKieqV'
   ),
 } as const;
 
@@ -136,13 +136,13 @@ export const NETWORKS: Record<string, NetworkConfig> = {
     rpcEndpoint: 'https://api.mainnet-beta.solana.com',
     wsEndpoint: 'wss://api.mainnet-beta.solana.com',
     programIds: {
-      feeRewards: 'FeeReward111111111111111111111111111111111111',
-      holderDistribution: 'HolderDist1111111111111111111111111111111111111',
-      lpCustody: 'LPCustody1111111111111111111111111111111111111',
-      statusTracker: 'StatusTrack1111111111111111111111111111111111111',
+      feeRewards: '5jeZr9rczv1NrQdsrNrHAnZAzZht6KRDTCvEWoWhuLna',
+      holderDistribution: '3GuaNdYEfhBBd69ejiow6Xo6HeBoFXtzD4txED5bMTxX',
+      lpCustody: '423GhdzXo7gogEHQz5Np2FfmF28P3B3acHufnU8WcHey',
+      statusTracker: 'AKmu1fAHBfL25EdruRLrNxRARwk66ixzHXyfEQAKieqV',
     },
     tokenMints: {
-      apeout: '11111111111111111111111111111111',
+      apeout: '11111111111111111111111111111111', // TODO: Replace with actual mainnet token mint
       usdc: 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v',
       sol: 'So11111111111111111111111111111111111112',
     },
@@ -152,13 +152,13 @@ export const NETWORKS: Record<string, NetworkConfig> = {
     rpcEndpoint: 'https://api.devnet.solana.com',
     wsEndpoint: 'wss://api.devnet.solana.com',
     programIds: {
-      feeRewards: 'FeeReward111111111111111111111111111111111111',
-      holderDistribution: 'HolderDist1111111111111111111111111111111111111',
-      lpCustody: 'LPCustody1111111111111111111111111111111111111',
-      statusTracker: 'StatusTrack1111111111111111111111111111111111111',
+      feeRewards: '5jeZr9rczv1NrQdsrNrHAnZAzZht6KRDTCvEWoWhuLna',
+      holderDistribution: '3GuaNdYEfhBBd69ejiow6Xo6HeBoFXtzD4txED5bMTxX',
+      lpCustody: '423GhdzXo7gogEHQz5Np2FfmF28P3B3acHufnU8WcHey',
+      statusTracker: 'AKmu1fAHBfL25EdruRLrNxRARwk66ixzHXyfEQAKieqV',
     },
     tokenMints: {
-      apeout: '11111111111111111111111111111111',
+      apeout: '11111111111111111111111111111111', // TODO: Replace with actual devnet token mint
       usdc: '4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU', // USDC devnet
       sol: 'So11111111111111111111111111111111111112',
     },
@@ -167,13 +167,13 @@ export const NETWORKS: Record<string, NetworkConfig> = {
     name: 'Testnet',
     rpcEndpoint: 'https://api.testnet.solana.com',
     programIds: {
-      feeRewards: 'FeeReward111111111111111111111111111111111111',
-      holderDistribution: 'HolderDist1111111111111111111111111111111111111',
-      lpCustody: 'LPCustody1111111111111111111111111111111111111',
-      statusTracker: 'StatusTrack1111111111111111111111111111111111111',
+      feeRewards: '5jeZr9rczv1NrQdsrNrHAnZAzZht6KRDTCvEWoWhuLna',
+      holderDistribution: '3GuaNdYEfhBBd69ejiow6Xo6HeBoFXtzD4txED5bMTxX',
+      lpCustody: '423GhdzXo7gogEHQz5Np2FfmF28P3B3acHufnU8WcHey',
+      statusTracker: 'AKmu1fAHBfL25EdruRLrNxRARwk66ixzHXyfEQAKieqV',
     },
     tokenMints: {
-      apeout: '11111111111111111111111111111111',
+      apeout: '11111111111111111111111111111111', // TODO: Replace with actual testnet token mint
       sol: 'So11111111111111111111111111111111111112',
     },
   },

@@ -30,7 +30,7 @@ token_launcher = "Aqtnv6qAEE5PzbfPBL3bS4JyjkPFuiZb1YTW8pLZRRdw"
 url = "https://api.apr.dev"
 
 [provider]
-cluster = "devnet"
+cluster = "mainnet"
 wallet = "~/.config/solana/id.json"
 
 [workspace]

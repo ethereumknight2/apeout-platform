@@ -24,11 +24,11 @@ import "@solana/wallet-adapter-react-ui/styles.css";
 // Get network from environment
 const network =
   (import.meta.env.VITE_NETWORK as WalletAdapterNetwork) ||
-  WalletAdapterNetwork.Devnet;
+  WalletAdapterNetwork.Mainnet;
 
 // RPC endpoints - use environment variable or fallback
 const endpoint =
-  import.meta.env.VITE_RPC_ENDPOINT || "https://api.devnet.solana.com";
+  import.meta.env.VITE_RPC_ENDPOINT || "https://api.mainnet-beta.solana.com";
 
 // Initialize wallets you want to support
 const wallets = [

@@ -4,17 +4,24 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:devnet": "vite --mode development",
     "build": "tsc && vite build",
+    "build:production": "tsc && vite build --mode production",
+    "build:devnet": "tsc && vite build --mode development",
     "preview": "vite preview",
+    "preview:production": "vite preview --mode production",
     "lint": "eslint src --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "lint:fix": "eslint src --ext ts,tsx --fix",
     "format": "prettier --write \"src/**/*.{ts,tsx,js,jsx,json,css,md}\"",
     "type-check": "tsc --noEmit",
     "anchor:build": "anchor build",
     "anchor:deploy": "anchor deploy",
+    "anchor:deploy:mainnet": "anchor deploy --provider.cluster mainnet",
+    "anchor:deploy:devnet": "anchor deploy --provider.cluster devnet",
     "anchor:test": "anchor test",
     "test": "vitest",
-    "test:coverage": "vitest --coverage"
+    "test:coverage": "vitest --coverage",
+    "deploy:production": "npm run build:production && echo 'Upload dist/ folder to your hosting provider'"
   },
   "dependencies": {
     "@coral-xyz/anchor": "^0.31.1",
