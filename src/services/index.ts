@@ -1,6 +1,8 @@
-export { SwapService } from './SwapService';
+// Export service hooks
+export { useSwapService } from './SwapService';
+export { useTokenLauncher } from './tokenLauncherService';
 
 // You can add other services as you create them:
-// export { TokenLauncherService } from './TokenLauncherService';
-// export { ProjectStatusService } from './ProjectStatusService';
-// export { DailyGameService } from './DailyGameService';
+// export { useStakingService } from './StakingService';
+// export { useProjectStatusService } from './ProjectStatusService';
+// export { useDailyGameService } from './DailyGameService';

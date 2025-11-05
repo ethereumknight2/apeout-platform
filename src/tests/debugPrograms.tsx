@@ -1,4 +1,5 @@
 // src/test/debugPrograms.ts
+import React from 'react';
 import { Connection, clusterApiUrl, PublicKey } from '@solana/web3.js';
 import { Program, AnchorProvider, Idl } from '@coral-xyz/anchor';
 import apeoutSwapIdl from '../idl/apeout_swap.json';
@@ -26,7 +27,7 @@ export const testSingleProgram = () => {
     
     console.log('Provider created');
     
-    const program = new Program(apeoutSwapIdl as Idl, programId, provider);
+    const program = new Program(apeoutSwapIdl as any as Idl, provider);
     
     console.log('✅ Program created successfully!');
     console.log('Program type:', typeof program);
