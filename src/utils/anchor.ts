@@ -1,6 +1,6 @@
 import { AnchorProvider, Program, web3, BN } from '@coral-xyz/anchor';
-import { Connection, PublicKey, SystemProgram, SYSVAR_RENT_PUBKEY } from '@solana/web3.js';
-import { TOKEN_PROGRAM_ID, ASSOCIATED_TOKEN_PROGRAM_ID, getAssociatedTokenAddress } from '@solana/spl-token';
+import { Connection, PublicKey, SystemProgram, SYSVAR_RENT_PUBKEY, TransactionInstruction } from '@solana/web3.js';
+import { TOKEN_PROGRAM_ID, ASSOCIATED_TOKEN_PROGRAM_ID, getAssociatedTokenAddress, createAssociatedTokenAccountInstruction } from '@solana/spl-token';
 import type { AnchorWallet } from '@/types/anchor';
 import { PROGRAM_IDS } from './constants';
 
@@ -27,7 +27,7 @@ export function getProgram<T = Program>(
   if (!idl) {
     throw new Error('IDL required for program initialization');
   }
-  return new Program(idl, programId, provider) as T;
+  return new Program(idl, provider) as T;
 }
 
 // ===== PDA UTILITIES =====
@@ -125,8 +125,8 @@ export function createATAInstruction(
   associatedToken: PublicKey,
   owner: PublicKey,
   mint: PublicKey
-): web3.TransactionInstruction {
-  return web3.createAssociatedTokenAccountInstruction(
+): TransactionInstruction {
+  return createAssociatedTokenAccountInstruction(
     payer,
     associatedToken,
     owner,
@@ -391,13 +391,14 @@ export async function fetchMultipleAccounts(
 export async function fetchProgramAccounts(
   connection: Connection,
   programId: PublicKey,
-  filters?: web3.GetProgramAccountsFilter[]
-): Promise<web3.ProgramAccount[]> {
+  filters?: any[]
+): Promise<any[]> {
   try {
-    return await connection.getProgramAccounts(programId, {
+    const accounts = await connection.getProgramAccounts(programId, {
       filters: filters || [],
       encoding: 'base64',
     });
+    return accounts as any[];
   } catch (error) {
     console.error('Failed to fetch program accounts:', error);
     return [];
